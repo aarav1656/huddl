@@ -1,0 +1,12 @@
+node_modules
+.next
+.env
+.env.local
+.vercel
+out
+dist
+contracts/cache
+contracts/out
+contracts/broadcast
+.DS_Store
+*.tsbuildinfo
