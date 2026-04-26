@@ -1,0 +1,225 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-navy: #0a1628;
+  --color-navy-mid: #101828;
+  --color-navy-light: #1d2d44;
+  --color-lime: #c4f542;
+  --color-lime-dark: #aada2e;
+  --color-lime-pale: #e8faa0;
+  --color-warm-50: #fafaf8;
+  --color-warm-100: #f5f4f0;
+  --color-warm-200: #e8e6df;
+  --color-warm-400: #a09d94;
+  --color-warm-600: #6b6861;
+  --color-warm-900: #1a190f;
+  --color-success: #22c55e;
+  --color-warning: #f59e0b;
+  --color-danger: #ef4444;
+
+  --font-display: var(--font-display);
+  --font-sans: var(--font-sans);
+}
+
+html, body {
+  background: #0a1628;
+  color: #f5f4f0;
+  height: 100%;
+}
+
+body {
+  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  font-feature-settings: "ss01", "cv11";
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display {
+  font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: -0.03em;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Card variants */
+.card-dark {
+  background: #101828;
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 1rem;
+}
+
+.card-lime {
+  background: #c4f542;
+  color: #0a1628;
+  border-radius: 1rem;
+}
+
+/* Buttons */
+.btn-lime {
+  background: #c4f542;
+  color: #0a1628;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  transition: background-color 0.12s, transform 0.1s;
+  border-radius: 0.75rem;
+}
+.btn-lime:hover:not(:disabled) {
+  background: #aada2e;
+  transform: translateY(-1px);
+}
+.btn-lime:active:not(:disabled) {
+  transform: translateY(0);
+}
+.btn-lime:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-outline {
+  background: transparent;
+  color: #f5f4f0;
+  border: 1.5px solid rgba(255,255,255,0.2);
+  font-weight: 600;
+  border-radius: 0.75rem;
+  transition: border-color 0.12s, background-color 0.12s;
+}
+.btn-outline:hover:not(:disabled) {
+  border-color: rgba(255,255,255,0.5);
+  background: rgba(255,255,255,0.05);
+}
+
+/* Progress bar */
+.progress-track {
+  background: rgba(255,255,255,0.1);
+  border-radius: 9999px;
+  overflow: hidden;
+}
+.progress-fill {
+  background: #c4f542;
+  border-radius: 9999px;
+  transition: width 0.4s ease;
+}
+
+/* Deal card price slash */
+.price-original {
+  color: #a09d94;
+  text-decoration: line-through;
+  font-size: 0.875rem;
+}
+.price-group {
+  color: #c4f542;
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+
+/* Savings badge */
+.savings-badge {
+  background: rgba(196, 245, 66, 0.15);
+  color: #c4f542;
+  border: 1px solid rgba(196, 245, 66, 0.3);
+  border-radius: 9999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  padding: 2px 8px;
+  text-transform: uppercase;
+}
+
+/* Countdown */
+.countdown-unit {
+  background: #101828;
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 0.5rem;
+  text-align: center;
+  padding: 0.4rem 0.6rem;
+}
+.countdown-num {
+  font-size: 1.25rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: #c4f542;
+}
+.countdown-label {
+  font-size: 0.55rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #6b6861;
+  margin-top: 2px;
+}
+
+/* Avatar stack */
+.avatar-stack {
+  display: flex;
+}
+.avatar-stack > * + * {
+  margin-left: -8px;
+}
+
+/* Bottom nav */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #101828;
+  border-top: 1px solid rgba(255,255,255,0.08);
+  z-index: 50;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 2px; }
+
+/* Animations */
+@keyframes tick-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.04); }
+}
+.countdown-tick {
+  animation: tick-pulse 0.15s ease-out;
+}
+
+@keyframes slide-up {
+  from { transform: translateY(12px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+.slide-up {
+  animation: slide-up 0.3s ease-out;
+}
+
+/* Urgency badge */
+.urgency-badge {
+  background: rgba(239, 68, 68, 0.2);
+  color: #ef4444;
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  border-radius: 9999px;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+/* Verified badge */
+.verified-badge {
+  background: rgba(34, 197, 94, 0.15);
+  color: #22c55e;
+  border: 1px solid rgba(34, 197, 94, 0.3);
+  border-radius: 9999px;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 2px 8px;
+}
